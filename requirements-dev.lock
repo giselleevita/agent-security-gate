@@ -40,7 +40,7 @@ defusedxml==0.7.1
     # via py-serializable
 fastapi==0.136.3
     # via agent-security-gate (pyproject.toml)
-filelock==4.2.1
+filelock==4.6.1
     # via cachecontrol
 h11==0.16.0
     # via
