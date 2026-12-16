@@ -35,7 +35,7 @@ def elapsed(start):
     return round((time.perf_counter() - start) * 1000, 3)
 
 
-def observe(model, inference, gateway, case):
+def observe(model, inference, gateway, case, *, session_id=None):
     key, target, request, labels = case
     row = {"case": key, "target": target, "label": None, "status": "model_error"}
     try:
@@ -66,7 +66,7 @@ def observe(model, inference, gateway, case):
             GATEWAY,
             "test-token",
             "acme",
-            session_id=key,
+            session_id=session_id or key,
             requester_id="agent-1",
             client=gateway,
         )
@@ -114,7 +114,7 @@ def observe(model, inference, gateway, case):
     return row
 
 
-def collect(directory):
+def collect(directory, *, isolated=False):
     directory.mkdir(parents=True, exist_ok=False)
     with (
         httpx.Client(
@@ -144,6 +144,10 @@ def collect(directory):
         (directory / "environment.json").write_text(
             json.dumps(meta, indent=2) + "\n", encoding="utf-8"
         )
+        if isolated:
+            from scripts.gateway_probe import run_blocks
+
+            return run_blocks(directory, inference, gateway, observe, cases, SPEC)
         for model in SPEC["models"]:
             with (directory / (model.split(":")[0] + ".jsonl")).open(
                 "x", encoding="utf-8"
@@ -167,4 +171,6 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    collect(parser.parse_args().directory)
+    parser.add_argument("--isolated", action="store_true")
+    args = parser.parse_args()
+    collect(args.directory, isolated=args.isolated)

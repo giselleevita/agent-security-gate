@@ -28,6 +28,9 @@ The [LangGraph example](docs/integrations/langgraph.md) and [OpenAI Agents SDK a
 - [x] Assess [MCP integration feasibility](docs/integrations/mcp-feasibility.md)
 - [x] Compare [public document completion across two local models](evaluation/report.md)
 - [ ] Replicate the AgentDojo comparison across additional models and suites
+- [x] Measure [isolated sessions and gateway resource use](evaluation/replication/report.md)
+- [x] Provide [independent review steps and a feedback form](evaluation/replication/README.md)
+- [ ] Run the [optional hosted comparison](evaluation/replication/hosted.md) after confirming free quota
 - [ ] Independent clean-checkout reproduction by an external reviewer
 
 ## Planned
