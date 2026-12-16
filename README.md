@@ -16,6 +16,8 @@ Agent Security Gate (ASG) checks proposed tool calls against rules written in Re
 
 <p align="center"><em>Blocks unsafe tool calls before execution and records an auditable decision trace.</em></p>
 
+[Run the local Qwen demo](docs/demo/local-model.md) · [Check framework compatibility](docs/interoperability.md)
+
 ## Review the research
 
 In one local AgentDojo Banking evaluation, the model achieved **6 of 9 standalone goals without an authorizer and 0 of 9 with ASG**. The protected configuration also completed three fewer legitimate cases. On the separate scored security measure, both configurations tied.
