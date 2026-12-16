@@ -26,7 +26,7 @@ In one local AgentDojo Banking evaluation, the model achieved **6 of 9 standalon
 | What do the numbers mean? | [Evidence and limitations](docs/research-evidence.md) · [Recorded results](docs/benchmark-results/agentdojo-local.md) |
 | Can I check the results? | [Reproduction steps](docs/research-evidence.md#check-the-published-results) · [Reviewer guide](docs/security-reviewer-guide.md) |
 | What does ASG add to existing tools? | [Related work](docs/related-work.md) · [Research history](docs/research-lineage.md) |
-| How can I try or extend it? | [Local demo](#quick-start-local-free) · [Connector SDK](docs/connector-sdk.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) |
+| How can I try or extend it? | [Local demo](#quick-start-local-free) · [Minimal client](docs/components.md) · [Connector SDK](docs/connector-sdk.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) |
 | Who maintains the work? | [Authorship](AUTHORS.md) · [Licence](LICENSE) · [Reviewer hub](docs/reviewer-hub.md) · [Case study](docs/case-study.md) |
 
 ## Trust model

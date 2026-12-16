@@ -7,8 +7,8 @@ Enforcement contract (see docs/connector-sdk.md):
 2. Pass the returned ``audit_id`` to the tool/adapter call.
 3. Adapters refuse to run without a matching prior allow (in ``ASG_ENFORCE_MODE=strict``).
 
-This client wires those three steps together so an agent physically cannot execute a gated
-tool without first obtaining an allow decision.
+Built-in helpers request a decision before execution. Strict enforcement depends on
+protected endpoints validating grants and on controlling other routes to the tools.
 """
 
 from __future__ import annotations
