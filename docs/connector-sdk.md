@@ -5,6 +5,8 @@ tool-using agent is governed if every side effect is gated by a decision. This d
 defines the contract that makes enforcement **mandatory** rather than advisory, and the
 `asg_sdk` package that implements it.
 
+For a client-only environment, see [Reusing ASG components](components.md).
+
 ## The three-step contract
 
 1. **Decide before the side effect.** Call `POST /v1/gateway/decide` with the tool and the
@@ -62,10 +64,9 @@ with AsgClient("http://asg:8000", token="...", tenant_id="acme",
 
 A runnable end-to-end example lives in [`examples/gated_agent.py`](../examples/gated_agent.py).
 
-## Why this closes the bypass gap
+## Where enforcement applies
 
-Without the contract, an agent could call a tool endpoint directly and skip policy. In
-`strict` mode the tool endpoints have no allow grant to consume, so the call is denied and
-audited. Combined with network controls that only expose ASG (not the underlying tools) to
-agents, this makes "centrally enforce policy across agents" a guarantee rather than a
-convention.
+Strict tool endpoints require a matching grant. A custom callable wrapped in
+`GatedTool` receives an audit ID, but the wrapper cannot enforce how a separate
+backend uses it. Protect direct routes and validate grants at the endpoint
+before relying on the same guarantee for custom tools.

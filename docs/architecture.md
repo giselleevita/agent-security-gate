@@ -29,6 +29,8 @@ audit to S3 Object Lock instead of relying on shared local files.
 
 The operator controls identity configuration, policy distribution, approval authority and access to backend services. The demo uses advisory mode. A strict endpoint cannot govern a separate direct connection to a backend. Review the [threat model](agent-security-gate-threat-model.md) for deployment assumptions and the [evaluation limits](research-evidence.md) for what the experiments tested.
 
+For a minimal client setup and module dependencies, see [Reusing ASG components](components.md).
+
 ## Core modules
 
 - `gateway/`
