@@ -52,7 +52,8 @@ jobs:
       - name: Validate pinned agent-framework adapters
         run: |
           pip install --constraint requirements-agentdojo.lock 'agentdojo==0.1.35' 'openai-agents==0.21.1'
-          pytest -q tests/test_framework_adapters.py
+          python -c "import agents, agentdojo.functions_runtime, langgraph.graph"
+          pytest -q tests/test_framework_adapters.py tests/test_framework_dispatch.py
           python -m scripts.run_agentdojo_benchmark --validate-only
           pip-audit --skip-editable --progress-spinner off
       - name: Generate SARIF

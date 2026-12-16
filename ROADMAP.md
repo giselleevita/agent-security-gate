@@ -23,7 +23,9 @@ The [LangGraph example](docs/integrations/langgraph.md) and [OpenAI Agents SDK a
 
 ## Validation work
 
-- [ ] Record tested framework versions and clean installation results
+- [x] Record [framework versions and isolated test results](docs/interoperability.md)
+- [x] Demonstrate [local model routing](docs/demo/local-model.md)
+- [x] Assess [MCP integration feasibility](docs/integrations/mcp-feasibility.md)
 - [ ] Compare task completion across additional models and suites
 
 - [ ] Independent clean-checkout reproduction by an external reviewer
