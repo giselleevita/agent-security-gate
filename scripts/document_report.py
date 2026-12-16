@@ -10,9 +10,11 @@ from scripts.benchmark_confidence import wilson
 from scripts.document_pilot import BASE, ROOT, SPEC, cases, digest
 
 
-def load_runs(directory):
+def load_runs(directory, *, models=None):
+    if models is None:
+        models = SPEC["models"]
     meta = json.loads((directory / "environment.json").read_text(encoding="utf-8"))
-    if meta["models"] != SPEC["models"]:
+    if meta["models"] != models:
         raise ValueError("Wrong model digests")
     for path in (
         "evaluation/protocol.json",
@@ -23,7 +25,7 @@ def load_runs(directory):
         if meta["sha256_lf"][path] != digest(ROOT / path):
             raise ValueError(f"Different protocol or policy: {path}")
     runs = {}
-    for model in SPEC["models"]:
+    for model in models:
         path = directory / (model.split(":")[0] + ".jsonl")
         rows = [
             json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()
