@@ -55,6 +55,7 @@ jobs:
           python -c "import agents, agentdojo.functions_runtime, langgraph.graph"
           pytest -q tests/test_framework_adapters.py tests/test_framework_dispatch.py
           python -m scripts.run_agentdojo_benchmark --validate-only
+          python -m scripts.banking_no_action --check
           pip-audit --skip-editable --progress-spinner off
       - name: Generate SARIF
         run: |
