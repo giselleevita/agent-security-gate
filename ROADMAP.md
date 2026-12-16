@@ -23,6 +23,7 @@ The [LangGraph example](docs/integrations/langgraph.md) and [OpenAI Agents SDK a
 
 ## Validation work
 
+- [x] Compare [wording and catalogue order](evaluation/followup/results.md) and evaluate a synthetic ticket workflow
 - [x] Record [framework versions and isolated test results](docs/interoperability.md)
 - [x] Demonstrate [local model routing](docs/demo/local-model.md)
 - [x] Assess [MCP integration feasibility](docs/integrations/mcp-feasibility.md)
