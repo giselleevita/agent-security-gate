@@ -20,6 +20,8 @@ Agent Security Gate (ASG) checks proposed tool calls against rules written in Re
 
 ## Review the research
 
+[Compare Granite, Phi, Qwen and Mistral on the same document task](evaluation/granite-phi/report.md) · [Reproduce the comparison](evaluation/granite-phi/README.md)
+
 [Compare Qwen and Mistral on synthetic document requests](evaluation/report.md) · [Rebuild the report](evaluation/reproduce.md) · [Isolated replication and resource use](evaluation/replication/report.md) · [Independent review guide](evaluation/replication/README.md)
 
 The routing pilot uses a different task from AgentDojo. Its counts must be reported separately.

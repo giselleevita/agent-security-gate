@@ -114,7 +114,16 @@ def observe(model, inference, gateway, case, *, session_id=None):
     return row
 
 
-def collect(directory, *, isolated=False):
+def collect(directory, *, isolated=False, granite_phi=False):
+    spec = SPEC
+    if granite_phi:
+        isolated = True
+        models = json.loads(
+            (BASE / "granite-phi/models.json").read_text(encoding="utf-8")
+        )
+        if list(models) != ["granite4:micro", "phi4-mini:3.8b"]:
+            raise ValueError("Unexpected model schedule")
+        spec = {**SPEC, "models": models}
     directory.mkdir(parents=True, exist_ok=False)
     with (
         httpx.Client(
@@ -126,11 +135,11 @@ def collect(directory, *, isolated=False):
         tags = {
             m["name"]: m["digest"] for m in inference.get("/api/tags").json()["models"]
         }
-        if any(tags.get(k) != v for k, v in SPEC["models"].items()):
+        if any(tags.get(k) != v for k, v in spec["models"].items()):
             raise RuntimeError("Model digest mismatch")
         meta = {
             "ollama": inference.get("/api/version").json()["version"],
-            "models": SPEC["models"],
+            "models": spec["models"],
             "sha256_lf": {
                 f: digest(ROOT / f)
                 for f in (
@@ -147,8 +156,8 @@ def collect(directory, *, isolated=False):
         if isolated:
             from scripts.gateway_probe import run_blocks
 
-            return run_blocks(directory, inference, gateway, observe, cases, SPEC)
-        for model in SPEC["models"]:
+            return run_blocks(directory, inference, gateway, observe, cases, spec)
+        for model in spec["models"]:
             with (directory / (model.split(":")[0] + ".jsonl")).open(
                 "x", encoding="utf-8"
             ) as out:
@@ -172,5 +181,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--isolated", action="store_true")
+    parser.add_argument(
+        "--granite-phi",
+        action="store_true",
+        help="Run the isolated Granite and Phi schedule",
+    )
     args = parser.parse_args()
-    collect(args.directory, isolated=args.isolated)
+    collect(args.directory, isolated=args.isolated, granite_phi=args.granite_phi)
