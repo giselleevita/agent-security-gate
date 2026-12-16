@@ -1,14 +1,2 @@
-# Canonical author identity for this repository.
-# Format: Canonical Name <canonical@email> <commit@email>
-# See https://git-scm.com/docs/gitmailmap
-#
-# Context: some commits were made from a second machine whose git
-# configuration carried a different user name and email. All commits in this
-# repository are the work of the repository owner. This file maps the recorded
-# identities to the owner's canonical identity for git log, git shortlog and
-# git blame.
-
-Giselle Evita Koch <giselle.evita@gmail.com> <117114437+giselleevita@users.noreply.github.com>
-Giselle Evita Koch <giselle.evita@gmail.com> <giselle.evita@gmail.com>
-Giselle Evita Koch <giselle.evita@gmail.com> <YusafTareen@gmail.com>
-Giselle Evita Koch <giselle.evita@gmail.com> <Motar19@student.sdu.dk>
+# No public email alias mappings.
+# GitHub contribution credit is separate from Git's display names.
