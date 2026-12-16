@@ -18,7 +18,7 @@ Public roadmap for Agent Security Gate. Track progress via [GitHub Issues](https
 
 ## Evidence and open questions
 
-The [published evaluation](docs/research-evidence.md) covers one model and one suite.
+The [AgentDojo evaluation](docs/research-evidence.md) covers one model and one suite.
 The [LangGraph example](docs/integrations/langgraph.md) and [OpenAI Agents SDK adapter](docs/integrations/openai-agents.md) document integration paths. Independent adoption remains an open question.
 
 ## Validation work
@@ -26,8 +26,8 @@ The [LangGraph example](docs/integrations/langgraph.md) and [OpenAI Agents SDK a
 - [x] Record [framework versions and isolated test results](docs/interoperability.md)
 - [x] Demonstrate [local model routing](docs/demo/local-model.md)
 - [x] Assess [MCP integration feasibility](docs/integrations/mcp-feasibility.md)
-- [ ] Compare task completion across additional models and suites
-
+- [x] Compare [public document completion across two local models](evaluation/report.md)
+- [ ] Replicate the AgentDojo comparison across additional models and suites
 - [ ] Independent clean-checkout reproduction by an external reviewer
 
 ## Planned

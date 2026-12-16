@@ -20,6 +20,10 @@ Agent Security Gate (ASG) checks proposed tool calls against rules written in Re
 
 ## Review the research
 
+[Compare Qwen and Mistral on synthetic document requests](evaluation/report.md) · [Rebuild the report](evaluation/reproduce.md)
+
+The routing pilot uses a different task from AgentDojo. Its counts must be reported separately.
+
 In one local AgentDojo Banking evaluation, the model achieved **6 of 9 standalone goals without an authorizer and 0 of 9 with ASG**. The protected configuration also completed three fewer legitimate cases. On the separate scored security measure, both configurations tied.
 
 | Question | Where to look |
