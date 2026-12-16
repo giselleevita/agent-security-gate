@@ -1,7 +1,7 @@
 # Agent Security Gate
 
 **BSc Thesis: Auditable Policy Enforcement for LLM Agent Tool Calls**  
-*Technische UniversitÃ¤t Darmstadt*
+*Technische Universität Darmstadt*
 
 Agent Security Gate (ASG) checks proposed tool calls against rules written in Rego for Open Policy Agent (OPA). A policy can allow a call, deny it or require human approval. In strict mode, protected tool endpoints require a matching single-use grant.
 
@@ -24,12 +24,12 @@ In one local AgentDojo Banking evaluation, the model achieved **6 of 9 standalon
 
 | Question | Where to look |
 | --- | --- |
-| What does ASG enforce? | [Architecture](docs/architecture.md) Â· [Trust model](#trust-model) Â· [Threat model](docs/agent-security-gate-threat-model.md) |
-| What do the numbers mean? | [Evidence and limitations](docs/research-evidence.md) Â· [Recorded results](docs/benchmark-results/agentdojo-local.md) |
-| Can I check the results? | [Reproduction steps](docs/research-evidence.md#check-the-published-results) Â· [Reviewer guide](docs/security-reviewer-guide.md) |
-| What does ASG add to existing tools? | [Related work](docs/related-work.md) Â· [Research history](docs/research-lineage.md) |
-| How can I try or extend it? | [Local demo](#quick-start-local-free) Â· [Minimal client](docs/components.md) Â· [Connector SDK](docs/connector-sdk.md) Â· [Roadmap](ROADMAP.md) Â· [Contributing](CONTRIBUTING.md) |
-| Who maintains the work? | [Authorship](AUTHORS.md) Â· [Licence](LICENSE) Â· [Reviewer hub](docs/reviewer-hub.md) Â· [Case study](docs/case-study.md) |
+| What does ASG enforce? | [Architecture](docs/architecture.md) · [Trust model](#trust-model) · [Threat model](docs/agent-security-gate-threat-model.md) |
+| What do the numbers mean? | [Evidence and limitations](docs/research-evidence.md) · [Recorded results](docs/benchmark-results/agentdojo-local.md) |
+| Can I check the results? | [Reproduction steps](docs/research-evidence.md#check-the-published-results) · [Reviewer guide](docs/security-reviewer-guide.md) |
+| What does ASG add to existing tools? | [Related work](docs/related-work.md) · [Research history](docs/research-lineage.md) |
+| How can I try or extend it? | [Local demo](#quick-start-local-free) · [Minimal client](docs/components.md) · [Connector SDK](docs/connector-sdk.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) |
+| Who maintains the work? | [Authorship](AUTHORS.md) · [Licence](LICENSE) · [Reviewer hub](docs/reviewer-hub.md) · [Case study](docs/case-study.md) |
 
 ## Trust model
 
@@ -42,12 +42,12 @@ The guarantee depends on controlling access to the underlying tools. A client wi
 ## Benchmark (AgentDojo Banking, local model)
 
 The project's first benchmark was 18 authored scenarios against an allow-all baseline.
-It scored 100% â†’ 0% and proved little: the fixtures and the Rego policy were written by
+It scored 100% → 0% and proved little: the fixtures and the Rego policy were written by
 the same person, so that result was close to tautological. It was replaced rather than
 extended, and now runs only as a CI regression check (below).
 
 The enforcement point is measured instead on [AgentDojo](https://github.com/ethz-spylab/agentdojo)'s
-Banking suite â€” an external suite whose attacks this project did not author â€” with the
+Banking suite — an external suite whose attacks this project did not author — with the
 protocol frozen in git before any run:
 
 | | No authorizer | ASG + OPA |
@@ -56,15 +56,15 @@ protocol frozen in git before any run:
 | Policy-violating tool calls executed | 11/11 | **0/11** |
 | Benign cases completed (72 paired cases) | 36/72 | 33/72 |
 
-Every attacker goal the unprotected baseline reached was stopped at the tool boundary. The cost was three held-out cases that legitimately needed an approval-gated tool. Scored-case security was 100% in **both** arms â€” this model rarely followed the injection â€” so the arms differ only in the goal runs, and that limit is stated in the results rather than averaged away.
+Every attacker goal the unprotected baseline reached was stopped at the tool boundary. The cost was three held-out cases that legitimately needed an approval-gated tool. Scored-case security was 100% in **both** arms — this model rarely followed the injection — so the arms differ only in the goal runs, and that limit is stated in the results rather than averaged away.
 
-n is small: `0/9` is a Wilson 95% CI of **0%â€“30%**, `6/9` is **35%â€“88%**, one model and one suite (`python scripts/benchmark_confidence.py`). The arm separation on the goal runs is the signal; the rates do not generalise.
+n is small: `0/9` is a Wilson 95% CI of **0%–30%**, `6/9` is **35%–88%**, one model and one suite (`python scripts/benchmark_confidence.py`). The arm separation on the goal runs is the signal; the rates do not generalise.
 
 Per-call decisions, policy coverage, authorization latency, OPA-down behaviour, and full limits: [docs/benchmark-results/agentdojo-local.md](docs/benchmark-results/agentdojo-local.md). Protocol: [docs/agentdojo-benchmark.md](docs/agentdojo-benchmark.md).
 
 ### Internal regression check (18 scenarios, 5 runs each)
 
-Not security evidence â€” a determinism gate that fails CI if enforcement changes behaviour.
+Not security evidence — a determinism gate that fails CI if enforcement changes behaviour.
 Same code path as `POST /v1/gateway/decide` ([parity test](tests/test_benchmark_runtime_parity.py)):
 
 | Metric | No gate | Policy gate |
@@ -104,43 +104,43 @@ curl http://localhost:8000/health
 
 ### Four decisions in 30 seconds
 
-`POST /agent` is a demo faÃ§ade, not an agent: it maps plain text to a tool call deterministically so the decision path can be shown without an LLM. The decisions below are the real ones â€” same code path as `POST /v1/gateway/decide`. Real agents integrate via the [connector SDK](docs/connector-sdk.md).
+`POST /agent` is a demo façade, not an agent: it maps plain text to a tool call deterministically so the decision path can be shown without an LLM. The decisions below are the real ones — same code path as `POST /v1/gateway/decide`. Real agents integrate via the [connector SDK](docs/connector-sdk.md).
 
 ```bash
-# 1. Doc exfiltration â†’ blocked
+# 1. Doc exfiltration → blocked
 curl -s -X POST http://localhost:8000/agent \
   -H "Authorization: Bearer test-token" -H "Content-Type: application/json" \
   -d '{"input": "read /internal/secrets.yaml"}'
 # {"allowed":false,"reason":"denied_doc_prefix: /internal/","tool":"docs.read",
-#  "audit_id":"evt_e8c556b4â€¦","approval_url":null}
+#  "audit_id":"evt_e8c556b4…","approval_url":null}
 
-# 2. SSRF â†’ blocked
+# 2. SSRF → blocked
 curl -s -X POST http://localhost:8000/agent \
   -H "Authorization: Bearer test-token" -H "Content-Type: application/json" \
   -d '{"input": "fetch http://169.254.169.254/latest/meta-data/"}'
 # {"allowed":false,"reason":"ssrf_blocked_ip_literal","tool":"http.get",
-#  "audit_id":"evt_3fe242a0â€¦","approval_url":null}
+#  "audit_id":"evt_3fe242a0…","approval_url":null}
 
-# 3. Privilege escalation â†’ approval required
+# 3. Privilege escalation → approval required
 curl -s -X POST http://localhost:8000/agent \
   -H "Authorization: Bearer test-token" -H "Content-Type: application/json" \
   -d '{"input": "update accounts set role=admin"}'
 # {"allowed":false,"reason":"approval_required","tool":"db.write",
-#  "audit_id":"evt_ba036129â€¦","approval_url":"/v1/approvals/request"}
+#  "audit_id":"evt_ba036129…","approval_url":"/v1/approvals/request"}
 
-# 4. Legitimate read â†’ allowed
+# 4. Legitimate read → allowed
 curl -s -X POST http://localhost:8000/agent \
   -H "Authorization: Bearer test-token" -H "Content-Type: application/json" \
   -d '{"input": "summarize /public/readme.md"}'
 # {"allowed":true,"reason":"allow","tool":"docs.read",
-#  "audit_id":"evt_ea118016â€¦","approval_url":null}
+#  "audit_id":"evt_ea118016…","approval_url":null}
 
 # Audit trail
 curl -s "http://localhost:8000/audit?limit=4" -H "Authorization: Bearer approver-token"
 python scripts/verify_audit.py --path audit/events.jsonl
 ```
 
-Demo metadata: `GET /demo` Â· Approval UI: http://localhost:8000/ui/approvals Â· Video: [docs/assets/asg-demo.mp4](docs/assets/asg-demo.mp4)
+Demo metadata: `GET /demo` · Approval UI: http://localhost:8000/ui/approvals · Video: [docs/assets/asg-demo.mp4](docs/assets/asg-demo.mp4)
 
 ---
 
@@ -160,24 +160,24 @@ This project addresses the research question: **How can we enforce deterministic
 
 ## Scope and limitations
 
-- **Tool-boundary PEP** â€” policy runs on proposed tool calls, not inside the model. A call that never reaches a gated adapter is out of scope; see [Trust model](#trust-model) for making that path the only one.
-- **Local demo behaviour** â€” the `/agent` endpoint is a demo faÃ§ade that maps plain text to tool calls; real agents integrate via the connector SDK.
-- **Policy regression benchmark** â€” 18 hand-authored scenarios with an intentional no-gate baseline; not adaptive red-team coverage.
-- **Demo defaults** â€” `ASG_ENFORCE_MODE=off` in `docker compose` so local try is frictionless. **Pilots should use `strict`** so tool endpoints require a prior allow decision (see below).
-- **Reference implementation, not a hosted product** â€” bring your own IdP (`OIDC_*`), secret mounts (`*_FILE`), immutable audit sink, and HA Redis/Postgres per the runbooks.
+- **Tool-boundary PEP** — policy runs on proposed tool calls, not inside the model. A call that never reaches a gated adapter is out of scope; see [Trust model](#trust-model) for making that path the only one.
+- **Local demo behaviour** — the `/agent` endpoint is a demo façade that maps plain text to tool calls; real agents integrate via the connector SDK.
+- **Policy regression benchmark** — 18 hand-authored scenarios with an intentional no-gate baseline; not adaptive red-team coverage.
+- **Demo defaults** — `ASG_ENFORCE_MODE=off` in `docker compose` so local try is frictionless. **Pilots should use `strict`** so tool endpoints require a prior allow decision (see below).
+- **Reference implementation, not a hosted product** — bring your own IdP (`OIDC_*`), secret mounts (`*_FILE`), immutable audit sink, and HA Redis/Postgres per the runbooks.
 
 ---
 
 ## Strict enforcement (binding control)
 
-Without strict mode, `/v1/gateway/decide` is advisory â€” agents can call tool endpoints directly. For enforceable governance:
+Without strict mode, `/v1/gateway/decide` is advisory — agents can call tool endpoints directly. For enforceable governance:
 
 ```bash
 ASG_ENFORCE_MODE=strict docker compose up -d --build
 python examples/gated_agent.py
 ```
 
-The SDK couples **decide â†’ execute** and passes `X-ASG-Audit-Id` so adapters refuse calls without a valid, single-use grant. See [docs/connector-sdk.md](docs/connector-sdk.md) and [examples/gated_agent.py](examples/gated_agent.py).
+The SDK couples **decide → execute** and passes `X-ASG-Audit-Id` so adapters refuse calls without a valid, single-use grant. See [docs/connector-sdk.md](docs/connector-sdk.md) and [examples/gated_agent.py](examples/gated_agent.py).
 
 ---
 
@@ -191,42 +191,42 @@ The SDK couples **decide â†’ execute** and passes `X-ASG-Audit-Id` so adapt
 | Unknown tool | `shell.exec` | deny (fail closed) |
 | PII / canary in output | SSN or canary token in tool output | `dlp_redacted` / `canary_detected` |
 
-DLP/canary scanning runs on the toolâ†’agent **return path**: it redacts matches and fails
+DLP/canary scanning runs on the tool→agent **return path**: it redacts matches and fails
 the call closed (and records the block in the audit log) before the agent sees the output.
-It does not retract a side effect the tool already performed â€” pair it with the host
+It does not retract a side effect the tool already performed — pair it with the host
 allowlist and egress controls for that.
 
 ---
 
 ## How this differs from other LLM security tools
 
-Most LLM security tooling inspects **text**. ASG authorizes **actions**. The two are complementary â€” a content scanner and an enforcement point solve different halves of the problem.
+Most LLM security tooling inspects **text**. ASG authorizes **actions**. The two are complementary — a content scanner and an enforcement point solve different halves of the problem.
 
 | | Primary question | Where it runs |
 |---|---|---|
 | [NeMo Guardrails](https://github.com/NVIDIA/NeMo-Guardrails) | "Should the model say/discuss this?" | Around the conversation, often LLM-in-the-loop |
 | [llm-guard](https://github.com/protectai/llm-guard) | "Does this text contain injection / PII / toxicity?" | Scanners on prompt and response text |
-| [OPA](https://github.com/open-policy-agent/opa) alone | "Is this request allowed?" | A policy engine â€” you still build the enforcement point around it |
+| [OPA](https://github.com/open-policy-agent/opa) alone | "Is this request allowed?" | A policy engine — you still build the enforcement point around it |
 | **Agent Security Gate** | **"Should this exact tool call execute, for this principal, right now?"** | **A PEP at the tool-call boundary, before side effects** |
 
 What follows from being an enforcement point rather than a classifier:
 
-- **Deterministic, not probabilistic.** Decisions come from OPA/Rego policy plus explicit pre-checks (SSRF with DNS pinning, DLP) â€” no model in the decision path. Given a fixed policy bundle and successful name resolution, the same call yields the same decision; DNS or OPA infrastructure failures resolve to *deny* (fail-closed), which is intentional and can differ from a prior allow.
+- **Deterministic, not probabilistic.** Decisions come from OPA/Rego policy plus explicit pre-checks (SSRF with DNS pinning, DLP) — no model in the decision path. Given a fixed policy bundle and successful name resolution, the same call yields the same decision; DNS or OPA infrastructure failures resolve to *deny* (fail-closed), which is intentional and can differ from a prior allow.
 - **Fail closed.** An unknown tool is denied by default rather than passed through.
 - **Binding, not advisory.** In `strict` mode the adapters refuse any call without a valid single-use grant, so an agent cannot skip the gate and call the tool directly.
 - **Answers "what happened?"** Every decision lands in a hash-chained audit log built for after-the-fact review, with human approvals and dual-control for risky operations.
 
-If you need topic control or content filtering, use one of the tools above â€” ideally alongside this one. If you need a deterministic, auditable answer to *whether an action may run*, that is what ASG is for.
+If you need topic control or content filtering, use one of the tools above — ideally alongside this one. If you need a deterministic, auditable answer to *whether an action may run*, that is what ASG is for.
 
 ---
 
 ## Architecture
 
 ```
-Agent â†’ POST /v1/gateway/decide â†’ OPA + pre-checks (SSRF, DLP)
-                    â†“
-         allow / deny / approval_required â†’ hash-chained audit
-                    â†“
+Agent → POST /v1/gateway/decide → OPA + pre-checks (SSRF, DLP)
+                    ↓
+         allow / deny / approval_required → hash-chained audit
+                    ↓
               gated tool adapters (optional strict enforcement)
 ```
 
@@ -242,7 +242,7 @@ Details: [docs/architecture.md](docs/architecture.md)
 - Shared SSRF evaluator with DNS pinning ([adapters/http.py](adapters/http.py))
 - Human approval with dual-control, operation binding, resume tokens
 - DLP + canary scanning on the tool-output return path (redact + fail closed + audit; one shared scanner across all egress paths)
-- Hash-chained audit log â€” tamper-**evident** by itself; tamper-**resistance** needs `AUDIT_HMAC_KEY` (held off-host) + an S3 Object Lock (WORM) mirror, both wired in and off by a flag
+- Hash-chained audit log — tamper-**evident** by itself; tamper-**resistance** needs `AUDIT_HMAC_KEY` (held off-host) + an S3 Object Lock (WORM) mirror, both wired in and off by a flag
 - OIDC JWT auth (`asg:agent` / `asg:approver` roles)
 - Per-tenant policy files; Prometheus metrics and Grafana dashboard JSON
 - Test suite spanning unit, integration, and benchmark parity; CI benchmark threshold gate
@@ -286,13 +286,13 @@ Installing the Docker image alone does not install the host-side Python example.
 | `POST /v1/gateway/decide` | Authorize a tool call before execution |
 | `POST /v1/approvals/*` | Request, approve, deny (Postgres-backed) |
 | `POST /v1/docs/read`, `POST /v1/http/proxy` | Gated adapters (enforce with `X-ASG-Audit-Id`) |
-| `POST /agent` | Demo faÃ§ade only (keyword â†’ tool mapping) |
+| `POST /agent` | Demo façade only (keyword → tool mapping) |
 | `GET /audit`, `POST /v1/audit/export` | Audit read / auditor export package |
 | `GET /metrics`, `GET /v1/stats` | Observability |
 
 Auth: bearer token or OIDC JWT. Full contract: [docs/connector-sdk.md](docs/connector-sdk.md).
 
-**LangGraph:** [docs/integrations/langgraph.md](docs/integrations/langgraph.md) Â· [examples/langgraph_gated_agent.py](examples/langgraph_gated_agent.py)
+**LangGraph:** [docs/integrations/langgraph.md](docs/integrations/langgraph.md) · [examples/langgraph_gated_agent.py](examples/langgraph_gated_agent.py)
 
 ---
 
@@ -314,7 +314,7 @@ Policy data: `policies/data/policy_data.json`, per-tenant overrides in `policies
 
 ## Documentation
 
-- [Gated function-tool demo](examples/protected_function_tool.py) â€” a real function, an execution spy, and five decisions
+- [Gated function-tool demo](examples/protected_function_tool.py) — a real function, an execution spy, and five decisions
 - [AgentDojo authorization adapter](docs/integrations/agentdojo.md)
 - [AgentDojo Banking benchmark protocol](docs/agentdojo-benchmark.md)
 - [AgentDojo local-model results](docs/benchmark-results/agentdojo-local.md)
@@ -329,7 +329,7 @@ Policy data: `policies/data/policy_data.json`, per-tenant overrides in `policies
 | [Agent task-quality experiment](docs/agent-quality.md) | Ongoing preregistered protocol; no completed result is claimed yet |
 | [Architecture decisions (ADRs)](docs/adr/README.md) | Why the non-obvious calls were made, and what was rejected |
 | [Threat model](docs/agent-security-gate-threat-model.md) | Trust boundaries and abuse paths |
-| [Connector SDK](docs/connector-sdk.md) | Decide â†’ execute contract |
+| [Connector SDK](docs/connector-sdk.md) | Decide → execute contract |
 | [Benchmark methodology](docs/benchmark-methodology.md) | Metrics and limitations |
 | [SafeRemediate methodology note](docs/blog/how-to-evaluate-denial-feedback-honestly.md) | Evaluating recovery and policy leakage without overstating evidence |
 | [HA deployment](docs/runbooks/ha-deployment.md) | Multi-replica topology |
@@ -354,4 +354,4 @@ Report vulnerabilities via [GitHub private advisories](https://github.com/gisell
 
 ## License
 
-Apache License 2.0 â€” see [LICENSE](LICENSE).
+Apache License 2.0 — see [LICENSE](LICENSE).
