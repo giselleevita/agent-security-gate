@@ -1,6 +1,6 @@
 # Model Context Protocol feasibility
 
-**Decision for ASG-11** — Prototype a server-side adapter for a single synthetic read tool in a future iteration. ASG currently has no tested MCP integration. A general-purpose proxy would require a wider transport and lifecycle review.
+**Decision for ASG-11** — Prototype a server-side adapter for a single synthetic read tool over stdio. The [local prototype and reproduction steps](mcp.md) cover this narrow case. A general-purpose proxy would require a wider transport and lifecycle review.
 
 ## Where the decision belongs
 

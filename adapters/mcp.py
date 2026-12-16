@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any, Awaitable, Callable
 
 from adapters.tool_authorization import (
+    AuthorizationDecision,
     AuthorizationOutcome,
     ProposedToolCall,
     RunContext,
@@ -18,7 +19,7 @@ class McpToolCallDenied(RuntimeError):
     """Raised in place of executing the wrapped tool when ASG does not allow it."""
 
     def __init__(self, decision: AuthorizationOutcome, reason: str) -> None:
-        super().__init__(f"{decision.value}: {reason}")
+        super().__init__(decision.value)
         self.decision = decision
         self.reason = reason
 
@@ -39,14 +40,25 @@ def authorize_call_tool(
     """
 
     async def authorized_handler(name: str, arguments: dict[str, Any]) -> Any:
-        context = context_factory(name, arguments)
         try:
+            context = context_factory(name, arguments)
+            if not isinstance(context, RunContext):
+                raise ValueError("invalid context")
             decision = authorizer.authorize(
                 ProposedToolCall(tool=name, arguments=arguments), context
             )
         except Exception:
-            raise McpToolCallDenied(AuthorizationOutcome.DENY, "authorizer_unavailable") from None
-        if not decision.allowed:
+            raise McpToolCallDenied(
+                AuthorizationOutcome.DENY, "authorizer_unavailable"
+            ) from None
+        if (
+            not isinstance(decision, AuthorizationDecision)
+            or not isinstance(decision.decision, AuthorizationOutcome)
+            or not isinstance(decision.reason, str)
+            or not decision.reason.strip()
+        ):
+            raise McpToolCallDenied(AuthorizationOutcome.DENY, "invalid_decision")
+        if decision.decision is not AuthorizationOutcome.ALLOW:
             raise McpToolCallDenied(decision.decision, decision.reason)
         return await handler(name, arguments)
 
