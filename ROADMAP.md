@@ -1,8 +1,8 @@
 # Agent Security Gate — Roadmap
 
-Public roadmap for AgentOps v2. Track progress via [GitHub Issues](https://github.com/giselleevita/agent-security-gate/issues?q=is%3Aissue+label%3Aroadmap).
+Public roadmap for Agent Security Gate. Track progress via [GitHub Issues](https://github.com/giselleevita/agent-security-gate/issues?q=is%3Aissue+label%3Aroadmap).
 
-## Shipped (v0.7.0)
+## Implemented
 
 - [x] Pre-execution policy enforcement (OPA/Rego)
 - [x] SSRF defense and DLP/canary scanning
@@ -16,7 +16,15 @@ Public roadmap for AgentOps v2. Track progress via [GitHub Issues](https://githu
 - [x] AgentDojo authorization evidence and protected-function demonstration
 - [x] Read-only CI benchmark snapshots and downloadable evidence artifacts
 
-## In progress
+## Evidence and open questions
+
+The [published evaluation](docs/research-evidence.md) covers one model and one suite.
+The [LangGraph example](docs/integrations/langgraph.md) and [OpenAI Agents SDK adapter](docs/integrations/openai-agents.md) document integration paths. Independent adoption remains an open question.
+
+## Validation work
+
+- [ ] Record tested framework versions and clean installation results
+- [ ] Compare task completion across additional models and suites
 
 - [ ] Independent clean-checkout reproduction by an external reviewer
 
@@ -25,8 +33,7 @@ Public roadmap for AgentOps v2. Track progress via [GitHub Issues](https://githu
 - [ ] Multi-tenant admin control plane UI
 - [ ] OpenTelemetry trace correlation for agent sessions
 - [ ] SIEM integration (syslog / Splunk HEC export)
-- [ ] Additional framework connectors (OpenAI Agents SDK, CrewAI)
-- [ ] Additional free local-model and benchmark-suite coverage
+- [ ] Additional framework connectors such as CrewAI
 
 ## How to contribute
 

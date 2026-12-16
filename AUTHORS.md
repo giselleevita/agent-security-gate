@@ -2,11 +2,12 @@
 
 Agent Security Gate was designed and implemented by **Giselle Evita Koch**.
 
-Some early commits are recorded as `MrClue <Motar19@student.sdu.dk>` because the
-repository was created on a laptop whose global Git author identity belonged to
-Giselle's husband. That attribution is a Git metadata artifact, not a separate
-contributor. The original history is retained unchanged so the provenance remains
-transparent.
+The maintainer identifies the early commits recorded under a different local Git
+identity as her own work. The original commit history preserves the recorded
+identities. Automated dependency updates retain their bot attribution.
+
+See the [citation metadata](CITATION.cff) for research credit and the
+[Apache License 2.0](LICENSE) for reuse terms.
 
 Giselle takes responsibility for the code, architecture, evaluation, and public claims
 made about the project.
