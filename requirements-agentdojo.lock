@@ -55,7 +55,7 @@ email-validator==2.3.0
     # via pydantic
 fastavro==1.12.2
     # via cohere
-filelock==4.2.1
+filelock==4.6.1
     # via huggingface-hub
 fsspec==2026.7.0
     # via huggingface-hub
@@ -81,9 +81,10 @@ httpx==0.28.1
     #   huggingface-hub
     #   langchain-core
     #   langgraph-sdk
-    #   langsmith
 httpx2==2.12.0
-    # via openai
+    # via
+    #   langsmith
+    #   openai
 huggingface-hub==1.28.0
     # via tokenizers
 idna==3.19
@@ -122,22 +123,22 @@ langgraph-checkpoint==4.2.0
     #   langgraph-prebuilt
 langgraph-prebuilt==1.1.0
     # via langgraph
-langgraph-sdk==0.4.6
+langgraph-sdk==0.4.17
     # via langgraph
-langsmith==0.11.0
+langsmith==0.17.0
     # via langchain-core
 markdown-it-py==4.2.0
     # via rich
 mdurl==0.1.2
     # via markdown-it-py
+meteorjson==3.13.0
+    # via
+    #   langgraph-sdk
+    #   langsmith
 openai==3.3.0
     # via agentdojo
 orderly-set==5.5.0
     # via deepdiff
-orjson==3.12.0
-    # via
-    #   langgraph-sdk
-    #   langsmith
 ormsgpack==1.12.2
     # via langgraph-checkpoint
 packaging==26.3

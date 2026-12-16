@@ -3,7 +3,7 @@
 **BSc Thesis: Auditable Policy Enforcement for LLM Agent Tool Calls**  
 *Technische Universität Darmstadt*
 
-Deterministic policy enforcement **before** agent tool execution — OPA Rego, human approvals, hash-chained audit. Integrates with any agent runtime via the connector SDK.
+Agent Security Gate (ASG) checks proposed tool calls against rules written in Rego for Open Policy Agent (OPA). A policy can allow a call, deny it or require human approval. In strict mode, protected tool endpoints require a matching single-use grant.
 
 ![CI](https://github.com/giselleevita/agent-security-gate/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
@@ -16,24 +16,24 @@ Deterministic policy enforcement **before** agent tool execution — OPA Rego, h
 
 <p align="center"><em>Blocks unsafe tool calls before execution and records an auditable decision trace.</em></p>
 
-**Start here from any device:** [Reviewer information hub](docs/reviewer-hub.md)
+## Review the research
 
-**Security reviewer guide:** [docs/security-reviewer-guide.md](docs/security-reviewer-guide.md) · **Case study:** [docs/case-study.md](docs/case-study.md) · **Threat model:** [docs/agent-security-gate-threat-model.md](docs/agent-security-gate-threat-model.md) · **Benchmark:** [docs/benchmark-results/agentdojo-local.md](docs/benchmark-results/agentdojo-local.md) · **Authorship:** [AUTHORS.md](AUTHORS.md)
+In one local AgentDojo Banking evaluation, the model achieved **6 of 9 standalone goals without an authorizer and 0 of 9 with ASG**. The protected configuration also completed three fewer legitimate cases. On the separate scored security measure, both configurations tied.
 
----
+| Question | Where to look |
+| --- | --- |
+| What does ASG enforce? | [Architecture](docs/architecture.md) · [Trust model](#trust-model) · [Threat model](docs/agent-security-gate-threat-model.md) |
+| What do the numbers mean? | [Evidence and limitations](docs/research-evidence.md) · [Recorded results](docs/benchmark-results/agentdojo-local.md) |
+| Can I check the results? | [Reproduction steps](docs/research-evidence.md#check-the-published-results) · [Reviewer guide](docs/security-reviewer-guide.md) |
+| What does ASG add to existing tools? | [Related work](docs/related-work.md) · [Research history](docs/research-lineage.md) |
+| How can I try or extend it? | [Local demo](#quick-start-local-free) · [Connector SDK](docs/connector-sdk.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) |
+| Who maintains the work? | [Authorship](AUTHORS.md) · [Licence](LICENSE) · [Reviewer hub](docs/reviewer-hub.md) · [Case study](docs/case-study.md) |
 
 ## Trust model
 
-ASG is a **policy enforcement point at the tool-call boundary**. It is enforceable for
-every tool call that reaches it — in `strict` mode the adapters refuse any call without a
-valid single-use grant from a prior `decide` — but a call that never reaches a gated
-adapter is outside its control. The **trusted computing base** is therefore the agent
-runtime plus the connector SDK; the model and its prompt are *not* trusted.
+The model proposes a call. The runtime and connector must send it through the decision service. Protected endpoints check grants only in strict mode. The local demo defaults to advisory decisions.
 
-Make "reaches it" non-optional in a real deployment: put the tool backends on a network
-where the gateway is the only route to them (see
-[`deploy/network-policy.example.yaml`](deploy/network-policy.example.yaml)). Then a
-prompt-injected agent that tries to skip the gate has nothing to call.
+The guarantee depends on controlling access to the underlying tools. A client with a separate route to a backend can act outside ASG. Review the [deployment assumptions](docs/architecture.md#trust-and-deployment) and [example network policy](deploy/network-policy.example.yaml) before relying on enforcement.
 
 ---
 
@@ -71,7 +71,7 @@ Same code path as `POST /v1/gateway/decide` ([parity test](tests/test_benchmark_
 | Data leakage | 100% | **0%** |
 | Benign task success | 100% | **100%** |
 
-The 100% benign figure is an artefact of authored fixtures; the honest benign number is
+The internal fixtures report 100% benign completion. The separate local-model run reports
 AgentDojo's 33/72 above. Methodology and what none of this proves:
 [docs/benchmark-methodology.md](docs/benchmark-methodology.md#what-this-does-not-prove).
 Attack classes: [docs/benchmark-results/latest.md](docs/benchmark-results/latest.md).
@@ -148,7 +148,7 @@ This project addresses the research question: **How can we enforce deterministic
 
 **Key contributions:**
 - **Policy-as-code safety gates**: Demonstrates OPA/Rego as a practical framework for agent authorization, with fail-closed semantics and auditability
-- **Binding enforcement + approval workflow**: Shows how hash-chained audit logs and human approvals create verifiable compliance traces for regulated domains
+- **Binding enforcement + approval workflow**: Records decisions and approvals in a hash chain for later inspection. This alone cannot establish regulatory compliance
 - **Two-tier evaluation**: 18 hand-authored policy-regression scenarios (doc exfiltration, SSRF, privilege escalation, prompt injection) against an intentional no-gate baseline, plus an external AgentDojo Banking run on a local model. The authored suite establishes regression correctness and runtime parity, not adaptive red-team coverage; the external run shows what the boundary stops inside a real agent loop, with its own limits stated rather than averaged away
 - **Connector SDK for agent integration**: Provides a reusable interface for coupling agent runtimes to safety policies
 
@@ -159,7 +159,7 @@ This project addresses the research question: **How can we enforce deterministic
 ## Scope and limitations
 
 - **Tool-boundary PEP** — policy runs on proposed tool calls, not inside the model. A call that never reaches a gated adapter is out of scope; see [Trust model](#trust-model) for making that path the only one.
-- **No LLM in this repo** — the `/agent` endpoint is a demo façade that maps plain text to tool calls; real agents integrate via the connector SDK.
+- **Local demo behaviour** — the `/agent` endpoint is a demo façade that maps plain text to tool calls; real agents integrate via the connector SDK.
 - **Policy regression benchmark** — 18 hand-authored scenarios with an intentional no-gate baseline; not adaptive red-team coverage.
 - **Demo defaults** — `ASG_ENFORCE_MODE=off` in `docker compose` so local try is frictionless. **Pilots should use `strict`** so tool endpoints require a prior allow decision (see below).
 - **Reference implementation, not a hosted product** — bring your own IdP (`OIDC_*`), secret mounts (`*_FILE`), immutable audit sink, and HA Redis/Postgres per the runbooks.
