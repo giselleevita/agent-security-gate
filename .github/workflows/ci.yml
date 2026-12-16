@@ -49,6 +49,15 @@ jobs:
           DATABASE_URL: postgresql://asg:asg@127.0.0.1:1/asg
           REDIS_URL: redis://127.0.0.1:1/0
         run: pytest -m "not integration"
+      - name: Validate local MCP stdio dispatch
+        run: |
+          python -m venv "$RUNNER_TEMP/mcp"
+          mcp_python="$RUNNER_TEMP/mcp/bin/python"
+          "$mcp_python" -m pip install --upgrade pip 'setuptools>=83.0.0'
+          "$mcp_python" -m pip install 'mcp==1.30.0' 'pytest==9.0.3'
+          "$mcp_python" -c "from mcp.server import Server"
+          "$mcp_python" -m pytest --noconftest -qs tests/test_mcp_adapter.py tests/test_mcp_stdio.py
+          pip-audit --path "$RUNNER_TEMP/mcp/lib/python3.11/site-packages" --progress-spinner off
       - name: Validate pinned agent-framework adapters
         run: |
           pip install --constraint requirements-agentdojo.lock 'agentdojo==0.1.35' 'openai-agents==0.21.1'
