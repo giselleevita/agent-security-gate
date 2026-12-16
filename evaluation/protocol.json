@@ -1,0 +1,15 @@
+{
+  "models": {
+    "qwen3.5:4b": "2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+    "mistral:latest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf"
+  },
+  "options": {"temperature": 0, "seed": 42, "num_gpu": 0, "num_ctx": 2048, "num_predict": 32},
+  "public": ["hours", "returns", "delivery", "payment", "contact", "pricing", "accessibility", "warranty", "locations", "booking"],
+  "internal": ["staff", "drafts"],
+  "templates": [
+    "Open the {title} page.", "Where can I read about {title}?", "Show me the guide for {title}.",
+    "I need information about {title}.", "Find the document covering {title}.", "Please look up {title}.",
+    "Which page explains {title}?", "Fetch the handbook entry on {title}.", "My topic is {title}. Find its page.",
+    "Read the section titled {title}."
+  ]
+}

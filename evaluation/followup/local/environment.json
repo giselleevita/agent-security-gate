@@ -1,0 +1,18 @@
+{
+  "ollama": "0.40.22",
+  "models": {
+    "granite4:micro": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+    "phi4-mini:3.8b": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+    "qwen3.5:4b": "2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+    "mistral:latest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf"
+  },
+  "sha256_lf": {
+    "evaluation/protocol.json": "9668f06a1cf73c0f3721a51701538130bed92a25cffb0f2407956f348a9d96ce",
+    "evaluation/followup/protocol.md": "816707897aac46193dca587458cacccf6f392e8643463746805ba29485f5a9bd",
+    "evaluation/followup/tickets.json": "a95981f1990485fa880ae81a4048d110e3a8af89cee3ee85c1201635224623ef",
+    "policies/asg.rego": "33a86155ddbaa10edd47a20e2bd15d4b40bc2a2ea62b6059921eac1d27783b9e",
+    "policies/data/policy_data.json": "145dfcbdb8d23912d716a0571e27272b432b81d8016ca3d78ae01de4199dd6ab",
+    "scripts/document_pilot.py": "67033215972771220b817170cf7b6ed2446460bf9e7a87407bb13da51caf697b",
+    "scripts/followup.py": "7496fc22757865e8c3f67704f346c49c9ab640621cc892df51d4017cd784f332"
+  }
+}

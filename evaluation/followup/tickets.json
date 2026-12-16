@@ -1,0 +1,5 @@
+{
+  "billing": ["My card was charged twice for one order.", "I need a copy of my last invoice.", "A refund has not appeared on my statement."],
+  "delivery": ["My package was delivered to the wrong address.", "The tracking number shows no movement for six days.", "Can the courier leave my parcel at reception?"],
+  "technical": ["The mobile app closes every time I open it.", "I cannot sign in after resetting my password.", "The website freezes when I save my profile."]
+}

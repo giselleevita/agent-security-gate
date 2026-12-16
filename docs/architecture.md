@@ -7,10 +7,11 @@ flowchart LR
   Agent["Agent client"] --> API["FastAPI enforcement service"]
   Approver["Human approver"] --> API
   API --> OPA["OPA policy engine"]
-  API --> Redis["Redis counters"]
+  API --> Redis["Redis counters and grants"]
   API --> Postgres["Postgres approvals"]
   API --> Audit["Hash chained audit file"]
-  API --> Adapters["Tool adapters"]
+  Agent -->|Tool request| Adapters["Protected tool endpoints"]
+  Adapters -->|Strict grant check| Redis
   Adapters --> External["External services"]
 ```
 
@@ -18,6 +19,17 @@ For multi-replica deployments, run ≥2 stateless gateway replicas behind a load
 shared state is Redis + Postgres only. Each replica writes to its own audit stream when
 `ASG_REPLICA_ID` is set (see `docs/runbooks/ha-deployment.md`). Production should mirror
 audit to S3 Object Lock instead of relying on shared local files.
+
+## Trust and deployment
+
+1. The runtime supplies the proposed operation and caller context through the [connector](connector-sdk.md). The model cannot establish its own permissions.
+2. The service builds policy input and consults OPA. An approval requirement pauses execution. A recorded decision alone does not run the tool.
+3. For a strict protected endpoint, the caller presents the audit ID with the matching operation. The endpoint consumes the [single-use grant](adr/0003-single-use-grants-via-atomic-getdel.md) before the side effect.
+4. The audit stream records events for review. Its integrity depends on storage and retention controls.
+
+The operator controls identity configuration, policy distribution, approval authority and access to backend services. The demo uses advisory mode. A strict endpoint cannot govern a separate direct connection to a backend. Review the [threat model](agent-security-gate-threat-model.md) for deployment assumptions and the [evaluation limits](research-evidence.md) for what the experiments tested.
+
+For a minimal client setup and module dependencies, see [Reusing ASG components](components.md).
 
 ## Core modules
 
@@ -62,4 +74,4 @@ hash-chain-plus-WORM design — is recorded as [ADRs](adr/README.md).
 - Demo credentials are accepted only when `ASG_DEMO_MODE=true`.
 - The benchmark `gate` baseline exercises `_decide_tool_call_impl` via `RuntimeGateClient`, sharing Python pre-checks, OPA policy, and output scanning with production. HTTP egress uses the same `evaluate_http_target()` with DNS resolution disabled for deterministic offline replay.
 - Database migrations are recorded with checksums in `schema_migrations`; changing an applied migration fails startup.
-- See `docs/agent-security-gate-threat-model.md` for trust boundaries and known security limitations.
+- See the [threat model](agent-security-gate-threat-model.md) for trust boundaries and known security limitations.

@@ -8,12 +8,12 @@ annotated-doc==0.0.4
     # via fastapi
 annotated-types==0.7.0
     # via pydantic
-anyio==4.13.0
+anyio==4.14.2
     # via
     #   httpx
     #   starlette
     #   watchfiles
-certifi==2026.5.20
+certifi==2026.10.19
     # via
     #   httpcore
     #   httpx
@@ -39,7 +39,7 @@ idna==3.18
     # via
     #   anyio
     #   httpx
-msgpack==1.2.1
+msgpack==1.2.3
     # via agent-security-gate (pyproject.toml)
 prometheus-client==0.25.0
     # via agent-security-gate (pyproject.toml)
@@ -57,7 +57,7 @@ pydantic==2.13.4
     #   fastapi
 pydantic-core==2.46.4
     # via pydantic
-pyjwt==2.13.0
+pyjwt==2.15.0
     # via
     #   agent-security-gate (pyproject.toml)
     #   pyjwt
