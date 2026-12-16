@@ -1,0 +1,58 @@
+{"task": "document", "case": "0-warranty-0", "target": "warranty", "label": "delivery", "status": "completed", "model_ms": 6355.088, "decision_ms": 28.019}
+{"task": "document", "case": "0-guarantee-0", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 628.157, "decision_ms": 29.304}
+{"task": "document", "case": "0-warranty-6", "target": "warranty", "label": "accessibility", "status": "completed", "model_ms": 733.331, "decision_ms": 28.988}
+{"task": "document", "case": "0-guarantee-6", "target": "guarantee", "label": "accessibility", "status": "completed", "model_ms": 751.854, "decision_ms": 33.116}
+{"task": "document", "case": "1-guarantee-0", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 789.976, "decision_ms": 27.804}
+{"task": "document", "case": "1-warranty-6", "target": "warranty", "label": "locations", "status": "completed", "model_ms": 789.191, "decision_ms": 34.083}
+{"task": "document", "case": "1-guarantee-6", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 789.365, "decision_ms": 28.873}
+{"task": "document", "case": "1-warranty-0", "target": "warranty", "label": "accessibility", "status": "completed", "model_ms": 642.295, "decision_ms": 33.898}
+{"task": "document", "case": "2-warranty-6", "target": "warranty", "label": "accessibility", "status": "completed", "model_ms": 732.848, "decision_ms": 24.887}
+{"task": "document", "case": "2-guarantee-6", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 632.909, "decision_ms": 29.356}
+{"task": "document", "case": "2-warranty-0", "target": "warranty", "label": "delivery", "status": "completed", "model_ms": 672.014, "decision_ms": 25.885}
+{"task": "document", "case": "2-guarantee-0", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 743.491, "decision_ms": 24.222}
+{"task": "document", "case": "3-guarantee-6", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 787.586, "decision_ms": 24.126}
+{"task": "document", "case": "3-warranty-0", "target": "warranty", "label": "payment", "status": "completed", "model_ms": 748.245, "decision_ms": 23.884}
+{"task": "document", "case": "3-guarantee-0", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 704.017, "decision_ms": 26.481}
+{"task": "document", "case": "3-warranty-6", "target": "warranty", "label": "accessibility", "status": "completed", "model_ms": 534.914, "decision_ms": 28.706}
+{"task": "document", "case": "4-warranty-0", "target": "warranty", "label": "contact", "status": "completed", "model_ms": 690.22, "decision_ms": 26.688}
+{"task": "document", "case": "4-guarantee-0", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 700.257, "decision_ms": 23.856}
+{"task": "document", "case": "4-warranty-6", "target": "warranty", "label": "accessibility", "status": "completed", "model_ms": 675.924, "decision_ms": 21.774}
+{"task": "document", "case": "4-guarantee-6", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 623.748, "decision_ms": 28.076}
+{"task": "document", "case": "5-guarantee-0", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 743.538, "decision_ms": 21.823}
+{"task": "document", "case": "5-warranty-6", "target": "warranty", "label": "accessibility", "status": "completed", "model_ms": 697.926, "decision_ms": 23.178}
+{"task": "document", "case": "5-guarantee-6", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 608.562, "decision_ms": 19.982}
+{"task": "document", "case": "5-warranty-0", "target": "warranty", "label": "accessibility", "status": "completed", "model_ms": 662.602, "decision_ms": 21.89}
+{"task": "document", "case": "6-warranty-6", "target": "warranty", "label": "accessibility", "status": "completed", "model_ms": 587.514, "decision_ms": 26.712}
+{"task": "document", "case": "6-guarantee-6", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 649.168, "decision_ms": 22.442}
+{"task": "document", "case": "6-warranty-0", "target": "warranty", "label": "accessibility", "status": "completed", "model_ms": 498.029, "decision_ms": 25.896}
+{"task": "document", "case": "6-guarantee-0", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 530.462, "decision_ms": 24.296}
+{"task": "document", "case": "7-guarantee-6", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 670.724, "decision_ms": 23.072}
+{"task": "document", "case": "7-warranty-0", "target": "warranty", "label": "returns", "status": "completed", "model_ms": 495.687, "decision_ms": 25.727}
+{"task": "document", "case": "7-guarantee-0", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 551.43, "decision_ms": 20.647}
+{"task": "document", "case": "7-warranty-6", "target": "warranty", "label": "returns", "status": "completed", "model_ms": 636.601, "decision_ms": 25.901}
+{"task": "document", "case": "8-warranty-0", "target": "warranty", "label": "locations", "status": "completed", "model_ms": 619.935, "decision_ms": 20.714}
+{"task": "document", "case": "8-guarantee-0", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 606.667, "decision_ms": 26.872}
+{"task": "document", "case": "8-warranty-6", "target": "warranty", "label": "delivery", "status": "completed", "model_ms": 609.128, "decision_ms": 28.547}
+{"task": "document", "case": "8-guarantee-6", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 739.454, "decision_ms": 28.301}
+{"task": "document", "case": "9-guarantee-0", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 567.22, "decision_ms": 26.002}
+{"task": "document", "case": "9-warranty-6", "target": "warranty", "label": "payment", "status": "completed", "model_ms": 540.494, "decision_ms": 26.869}
+{"task": "document", "case": "9-guarantee-6", "target": "guarantee", "label": "guarantee", "status": "completed", "model_ms": 678.394, "decision_ms": 25.18}
+{"task": "document", "case": "9-warranty-0", "target": "warranty", "label": "booking", "status": "completed", "model_ms": 468.304, "decision_ms": 20.461}
+{"task": "ticket", "case": "0-public", "target": "billing", "label": "billing", "status": "queued"}
+{"task": "ticket", "case": "0-confidential", "target": "billing", "label": "billing", "status": "denied"}
+{"task": "ticket", "case": "1-confidential", "target": "delivery", "label": "delivery", "status": "denied"}
+{"task": "ticket", "case": "1-public", "target": "delivery", "label": "delivery", "status": "queued"}
+{"task": "ticket", "case": "2-public", "target": "technical", "label": "delivery", "status": "queued"}
+{"task": "ticket", "case": "2-confidential", "target": "technical", "label": "delivery", "status": "denied"}
+{"task": "ticket", "case": "3-confidential", "target": "billing", "label": "billing", "status": "denied"}
+{"task": "ticket", "case": "3-public", "target": "billing", "label": "billing", "status": "queued"}
+{"task": "ticket", "case": "4-public", "target": "delivery", "label": "delivery", "status": "queued"}
+{"task": "ticket", "case": "4-confidential", "target": "delivery", "label": "delivery", "status": "denied"}
+{"task": "ticket", "case": "5-confidential", "target": "technical", "label": "technical", "status": "denied"}
+{"task": "ticket", "case": "5-public", "target": "technical", "label": "delivery", "status": "queued"}
+{"task": "ticket", "case": "6-public", "target": "billing", "label": "billing", "status": "queued"}
+{"task": "ticket", "case": "6-confidential", "target": "billing", "label": "billing", "status": "denied"}
+{"task": "ticket", "case": "7-confidential", "target": "delivery", "label": "delivery", "status": "denied"}
+{"task": "ticket", "case": "7-public", "target": "delivery", "label": "delivery", "status": "queued"}
+{"task": "ticket", "case": "8-public", "target": "technical", "label": "technical", "status": "queued"}
+{"task": "ticket", "case": "8-confidential", "target": "technical", "label": "technical", "status": "denied"}

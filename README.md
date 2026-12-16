@@ -20,6 +20,8 @@ Agent Security Gate (ASG) checks proposed tool calls against rules written in Re
 
 ## Review the research
 
+[Label sensitivity and support routing](evaluation/followup/results.md) · [Technical report (PDF)](evaluation/followup/technical-report.pdf) · [Verification guide](evaluation/followup/README.md)
+
 [Compare Granite, Phi, Qwen and Mistral on the same document task](evaluation/granite-phi/report.md) · [Reproduce the comparison](evaluation/granite-phi/README.md)
 
 [Compare Qwen and Mistral on synthetic document requests](evaluation/report.md) · [Rebuild the report](evaluation/reproduce.md) · [Isolated replication and resource use](evaluation/replication/report.md) · [Independent review guide](evaluation/replication/README.md)
