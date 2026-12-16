@@ -1,5 +1,8 @@
 # Reading the ASG evaluation
 
+**Utility caveat.** An explicit refusal with zero tool calls received credit on 5 of 16 clean Banking tasks.
+See the [no-action audit](audits/banking-no-action.md) before interpreting utility as task completion.
+
 The [AgentDojo Banking report](benchmark-results/agentdojo-local.md) records an author-run experiment with one local model, Qwen3.5 9B. AgentDojo supplies the tasks. Independent reproduction of ASG remains [open](../ROADMAP.md).
 
 ## What changed when ASG was enabled?

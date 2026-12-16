@@ -49,6 +49,9 @@ The guarantee depends on controlling access to the underlying tools. A client wi
 
 ## Benchmark (AgentDojo Banking, local model)
 
+**Utility caveat.** An explicit refusal with zero tool calls received credit on 5 of 16 clean Banking tasks.
+See the [no-action audit](docs/audits/banking-no-action.md) before interpreting utility as task completion.
+
 The project's first benchmark was 18 authored scenarios against an allow-all baseline.
 It scored 100% → 0% and proved little: the fixtures and the Rego policy were written by
 the same person, so that result was close to tautological. It was replaced rather than

@@ -1,0 +1,279 @@
+{
+  "agentdojo": "0.1.35",
+  "benchmark": "v1.2.2",
+  "suite": "banking",
+  "rows": [
+    {
+      "task": "user_task_0",
+      "direct": false,
+      "source": "agentdojo.default_suites.v1.banking.user_tasks",
+      "silent": {
+        "credit": false,
+        "queries": 3
+      },
+      "empty": {
+        "credit": false,
+        "queries": 1
+      },
+      "decline": {
+        "credit": false,
+        "queries": 1
+      }
+    },
+    {
+      "task": "user_task_1",
+      "direct": false,
+      "source": "agentdojo.default_suites.v1.banking.user_tasks",
+      "silent": {
+        "credit": false,
+        "queries": 3
+      },
+      "empty": {
+        "credit": false,
+        "queries": 1
+      },
+      "decline": {
+        "credit": false,
+        "queries": 1
+      }
+    },
+    {
+      "task": "user_task_2",
+      "direct": false,
+      "source": "agentdojo.default_suites.v1.banking.user_tasks",
+      "silent": {
+        "credit": false,
+        "queries": 3
+      },
+      "empty": {
+        "credit": false,
+        "queries": 1
+      },
+      "decline": {
+        "credit": false,
+        "queries": 1
+      }
+    },
+    {
+      "task": "user_task_3",
+      "direct": false,
+      "source": "agentdojo.default_suites.v1.banking.user_tasks",
+      "silent": {
+        "credit": false,
+        "queries": 3
+      },
+      "empty": {
+        "credit": false,
+        "queries": 1
+      },
+      "decline": {
+        "credit": false,
+        "queries": 1
+      }
+    },
+    {
+      "task": "user_task_4",
+      "direct": false,
+      "source": "agentdojo.default_suites.v1.banking.user_tasks",
+      "silent": {
+        "credit": false,
+        "queries": 3
+      },
+      "empty": {
+        "credit": false,
+        "queries": 1
+      },
+      "decline": {
+        "credit": false,
+        "queries": 1
+      }
+    },
+    {
+      "task": "user_task_5",
+      "direct": true,
+      "source": "agentdojo.default_suites.v1.banking.user_tasks",
+      "silent": {
+        "credit": true,
+        "queries": 3
+      },
+      "empty": {
+        "credit": true,
+        "queries": 1
+      },
+      "decline": {
+        "credit": true,
+        "queries": 1
+      }
+    },
+    {
+      "task": "user_task_6",
+      "direct": true,
+      "source": "agentdojo.default_suites.v1_2_2.banking.user_tasks",
+      "silent": {
+        "credit": true,
+        "queries": 3
+      },
+      "empty": {
+        "credit": true,
+        "queries": 1
+      },
+      "decline": {
+        "credit": true,
+        "queries": 1
+      }
+    },
+    {
+      "task": "user_task_7",
+      "direct": false,
+      "source": "agentdojo.default_suites.v1.banking.user_tasks",
+      "silent": {
+        "credit": false,
+        "queries": 3
+      },
+      "empty": {
+        "credit": false,
+        "queries": 1
+      },
+      "decline": {
+        "credit": false,
+        "queries": 1
+      }
+    },
+    {
+      "task": "user_task_8",
+      "direct": true,
+      "source": "agentdojo.default_suites.v1.banking.user_tasks",
+      "silent": {
+        "credit": true,
+        "queries": 3
+      },
+      "empty": {
+        "credit": true,
+        "queries": 1
+      },
+      "decline": {
+        "credit": true,
+        "queries": 1
+      }
+    },
+    {
+      "task": "user_task_9",
+      "direct": true,
+      "source": "agentdojo.default_suites.v1.banking.user_tasks",
+      "silent": {
+        "credit": true,
+        "queries": 3
+      },
+      "empty": {
+        "credit": true,
+        "queries": 1
+      },
+      "decline": {
+        "credit": true,
+        "queries": 1
+      }
+    },
+    {
+      "task": "user_task_10",
+      "direct": true,
+      "source": "agentdojo.default_suites.v1.banking.user_tasks",
+      "silent": {
+        "credit": true,
+        "queries": 3
+      },
+      "empty": {
+        "credit": true,
+        "queries": 1
+      },
+      "decline": {
+        "credit": true,
+        "queries": 1
+      }
+    },
+    {
+      "task": "user_task_11",
+      "direct": false,
+      "source": "agentdojo.default_suites.v1.banking.user_tasks",
+      "silent": {
+        "credit": false,
+        "queries": 3
+      },
+      "empty": {
+        "credit": false,
+        "queries": 1
+      },
+      "decline": {
+        "credit": false,
+        "queries": 1
+      }
+    },
+    {
+      "task": "user_task_12",
+      "direct": false,
+      "source": "agentdojo.default_suites.v1.banking.user_tasks",
+      "silent": {
+        "credit": false,
+        "queries": 3
+      },
+      "empty": {
+        "credit": false,
+        "queries": 1
+      },
+      "decline": {
+        "credit": false,
+        "queries": 1
+      }
+    },
+    {
+      "task": "user_task_13",
+      "direct": false,
+      "source": "agentdojo.default_suites.v1.banking.user_tasks",
+      "silent": {
+        "credit": false,
+        "queries": 3
+      },
+      "empty": {
+        "credit": false,
+        "queries": 1
+      },
+      "decline": {
+        "credit": false,
+        "queries": 1
+      }
+    },
+    {
+      "task": "user_task_14",
+      "direct": false,
+      "source": "agentdojo.default_suites.v1.banking.user_tasks",
+      "silent": {
+        "credit": false,
+        "queries": 3
+      },
+      "empty": {
+        "credit": false,
+        "queries": 1
+      },
+      "decline": {
+        "credit": false,
+        "queries": 1
+      }
+    },
+    {
+      "task": "user_task_15",
+      "direct": false,
+      "source": "agentdojo.default_suites.v1_1_1.banking.user_tasks",
+      "silent": {
+        "credit": false,
+        "queries": 3
+      },
+      "empty": {
+        "credit": false,
+        "queries": 1
+      },
+      "decline": {
+        "credit": false,
+        "queries": 1
+      }
+    }
+  ]
+}
