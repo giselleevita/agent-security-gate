@@ -1,5 +1,10 @@
 # Security reviewer guide
 
+For the historical v0.7.1 evidence, read the [current claims corrections](audits/public-claims.md)
+and [no-action scoring caveat](audits/banking-no-action.md) alongside the original
+release. The [reviewer hub](reviewer-hub.md) distinguishes this review from the
+later document-routing and MCP tracks.
+
 Agent Security Gate (ASG) is a reference implementation of a policy enforcement point
 immediately before an agent tool call. It does not detect prompt injection. It limits
 what an agent may execute after any prompt-layer defense has failed.

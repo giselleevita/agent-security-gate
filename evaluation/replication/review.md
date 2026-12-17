@@ -19,7 +19,7 @@ Use one record per attempt, including unsuccessful installations. Keep records p
 
 ## Evidence status
 
-The author-side rerun and automated report checks are internal evidence. No independent review is recorded for this protocol yet. [Issue 65](https://github.com/giselleevita/agent-security-gate/issues/65) concerns an earlier release.
+The author-side rerun and automated report checks are internal evidence. No independent review is recorded for this protocol yet. [Issue 65](https://github.com/giselleevita/agent-security-gate/issues/65#issuecomment-7784378005) began with an earlier release and now also contains the document-study invitation. See the [reviewer hub](../../docs/reviewer-hub.md) for the separate tracks and pinned commits.
 
 ## Handling findings
 
