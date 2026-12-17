@@ -1,11 +1,13 @@
 # Reproducing the document pilot
 
+Start with the [clean checkout and Python setup](setup.md).
+
 ## Verify the published counts without running inference
 
 Use a checkout containing the [protocol](protocol.json), the [collector](../scripts/document_pilot.py), the [report builder](../scripts/document_report.py) and the captured rows. Run from the checkout root in a fresh Python 3.11 environment.
 
 ```sh
-python -m pip install httpx==0.29.0 pytest
+python -m pip install httpx==0.29.0 pytest==9.0.3
 python -m scripts.document_report --check
 python -m pytest --noconftest -q tests/test_document_pilot.py
 ```
@@ -33,7 +35,7 @@ export COMPOSE_PROJECT_NAME=asg-document-pilot GATEWAY_PORT=127.0.0.1:18712 ASG_
 Start Ollama locally. Build the disposable demo stack, wait for readiness and verify the mode prints **strict** before starting collection.
 
 ```sh
-docker compose up -d --build
+docker compose up -d --build --wait --wait-timeout 180
 docker compose exec -T gateway printenv ASG_ENFORCE_MODE
 python -c "import httpx; httpx.get('http://127.0.0.1:18712/health/ready', trust_env=False).raise_for_status()"
 python -m scripts.document_pilot results/replication-01
