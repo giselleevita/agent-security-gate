@@ -355,6 +355,16 @@ See [ROADMAP.md](ROADMAP.md). Shipped: OPA enforcement, approvals, audit chain, 
 
 ---
 
+## AI contribution disclosure
+
+ASG includes substantial generative AI assistance from Codex and Claude across
+code, tests, evaluation design, analysis, documentation and outreach. This
+README and the disclosure were also edited with AI assistance. Giselle Evita
+Koch maintains the project and takes responsibility for its technical decisions
+and public claims. Passing automated checks does not establish personal review
+of every contribution or independent validation. See [AUTHORS.md](AUTHORS.md#generative-ai-contributions)
+for confirmed examples, the dated history review and provenance limitations.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
