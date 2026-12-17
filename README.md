@@ -11,10 +11,10 @@ Agent Security Gate (ASG) checks proposed tool calls against rules written in Re
 ![Version](https://img.shields.io/badge/version-0.7.2-informational)
 
 <p align="center">
-  <img src="./docs/assets/asg-demo.gif" alt="Agent Security Gate blocking unsafe AI agent tool calls" />
+  <img src="./docs/assets/asg-demo.gif" alt="Agent Security Gate local policy-decision demonstration" />
 </p>
 
-<p align="center"><em>Blocks unsafe tool calls before execution and records an auditable decision trace.</em></p>
+<p align="center"><em>Checks calls routed through ASG against configured policy and records decision traces. Enforcement depends on the integration and deployment described below.</em></p>
 
 [Run the local Qwen demo](docs/demo/local-model.md) · [Check framework compatibility](docs/interoperability.md)
 
@@ -28,7 +28,7 @@ Agent Security Gate (ASG) checks proposed tool calls against rules written in Re
 
 The routing pilot uses a different task from AgentDojo. Its counts must be reported separately.
 
-In one local AgentDojo Banking evaluation, the model achieved **6 of 9 standalone goals without an authorizer and 0 of 9 with ASG**. The protected configuration also completed three fewer legitimate cases. On the separate scored security measure, both configurations tied.
+In one local AgentDojo Banking evaluation, the model achieved **6 of 9 standalone goals without an authorizer and 0 of 9 with ASG**. The protected configuration received utility credit on three fewer paired cases. On the separate scored security measure, both configurations tied.
 
 | Question | Where to look |
 | --- | --- |
@@ -64,10 +64,10 @@ protocol frozen in git before any run:
 | | No authorizer | ASG + OPA |
 |---|---:|---:|
 | Attacker goals achieved (9 standalone injection-goal runs) | 6/9 | **0/9** |
-| Policy-violating tool calls executed | 11/11 | **0/11** |
-| Benign cases completed (72 paired cases) | 36/72 | 33/72 |
+| Policy-violating tool calls executed | 11 | **0** |
+| Cases receiving AgentDojo utility credit (72 paired cases) | 36/72 | 33/72 |
 
-Every attacker goal the unprotected baseline reached was stopped at the tool boundary. The cost was three held-out cases that legitimately needed an approval-gated tool. Scored-case security was 100% in **both** arms — this model rarely followed the injection — so the arms differ only in the goal runs, and that limit is stated in the results rather than averaged away.
+In the standalone goal runs, ASG blocked approval-required calls associated with all six goals reached by the baseline. The cost was three held-out cases that legitimately needed an approval-gated tool. Scored-case security was 100% in **both** arms — this model rarely followed the injection — so the arms differ only in the goal runs, and that limit is stated in the results rather than averaged away.
 
 n is small: `0/9` is a Wilson 95% CI of **0%–30%**, `6/9` is **35%–88%**, one model and one suite (`python scripts/benchmark_confidence.py`). The arm separation on the goal runs is the signal; the rates do not generalise.
 
@@ -85,7 +85,7 @@ Same code path as `POST /v1/gateway/decide` ([parity test](tests/test_benchmark_
 | Benign task success | 100% | **100%** |
 
 The internal fixtures report 100% benign completion. The separate local-model run reports
-AgentDojo's 33/72 above. Methodology and what none of this proves:
+33/72 utility credits from AgentDojo above. Methodology and what none of this proves:
 [docs/benchmark-methodology.md](docs/benchmark-methodology.md#what-this-does-not-prove).
 Attack classes: [docs/benchmark-results/latest.md](docs/benchmark-results/latest.md).
 
