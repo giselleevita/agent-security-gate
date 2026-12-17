@@ -14,6 +14,11 @@ See the [citation metadata](CITATION.cff) for research credit and the
 Giselle takes responsibility for the code, architecture, evaluation, and public claims
 made about the project.
 
+## Research background
+
+Giselle's bachelor's thesis was [ToolShield](https://github.com/giselleevita/ToolShield).
+ASG was developed afterward; it is not the thesis. See the [research lineage](docs/research-lineage.md).
+
 ## Generative AI contributions
 
 Codex and Claude have contributed to implementation, tests, evaluation design,

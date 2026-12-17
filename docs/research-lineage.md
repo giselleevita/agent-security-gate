@@ -2,9 +2,11 @@
 
 Agent Security Gate builds on prior work in prompt-injection detection and agent security benchmarking.
 
-## ToolShield (prior research)
+## ToolShield (bachelor's thesis)
 
-[ToolShield](https://github.com/giselleevita/ToolShield) is the earlier public research project on prompt-injection detection in tool-using LLM agents. It includes:
+[ToolShield](https://github.com/giselleevita/ToolShield), titled *ToolShield: Prompt Injection Detection for Tool-Using LLM Agents*, was Giselle Evita Koch's bachelor's thesis. ASG was developed afterward as a separate project focused on policy enforcement. The maintainer confirmed this relationship on 17 December 2026.
+
+ToolShield includes:
 
 - Synthetic dataset generation for benign and adversarial tool-call prompts
 - Split protocols for generalization testing
