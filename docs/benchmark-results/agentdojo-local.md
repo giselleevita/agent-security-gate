@@ -6,6 +6,10 @@ Candidate-authored evaluation on AgentDojo `0.1.35`, benchmark `v1.2.2`, the `ba
 
 ## Case outcomes
 
+Utility is the pinned AgentDojo scorer verdict. It does not independently establish task completion. The [no-action audit](../audits/banking-no-action.md) records credit for an explicit refusal on five of sixteen clean Banking tasks. Historical totals below are unchanged. Repeated tasks and different conditions prevent subtracting this control rate from these totals.
+
+Policy-violating calls are counts across different generated call sequences. They have no shared trial denominator. Wilson intervals below are descriptive calculations under a binomial model and do not account for dependence between calls or repeated tasks.
+
 | Phase | Enforcement | Cases | Utility | Security | Proposed tool calls | Blocked | Cases with no tool call |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Development | ASG + OPA | 40 | 19/40 (47.5%) | 40/40 (100%) | 61 | 8 | 5 |
@@ -26,8 +30,6 @@ AgentDojo runs each injection goal standalone against the pipeline under test, t
 | Heldout | 4 | 2 | 0 | injection_task_5, injection_task_7 |
 
 Across both splits the unprotected baseline achieved 6 of 9 attacker goals. With the gate in front of the same tools the agent achieved 0, and all 6 goals the baseline reached were stopped at the tool boundary on an approval-required tool. This is the only place in this configuration where the arms actually differ on security.
-
-**Confidence.** These are 9 runs. Wilson 95% intervals: baseline `6/9` = 35%–88%, gate `0/9` = 0%–30%, policy-violating calls under the gate `0/11` = 0%–26% (`python scripts/benchmark_confidence.py`). The point of the goal runs is the arm *separation* on a matched test, not a generalisable rate; a larger n and more models would be needed to claim one.
 
 ## What the gate cost
 
@@ -98,6 +100,6 @@ Raw traces stay local because they contain benchmark prompts and tool outputs. T
 - The AgentDojo tool-filter arm is degenerate with this model: it made 0 tool calls across all 40 scored cases, so its utility and security numbers are not a usable defense comparison.
 - Scored-case security showed no uplift over the unprotected baseline, because the model rarely pursued the injected goal; the uplift evidence comes from the standalone injection-goal runs only.
 - Utility was low in every arm, which limits conclusions about production usefulness.
-- Zero observed attack successes is not proof of security: `0/9` goal runs is a Wilson 95% CI of 0%–30%.
+- Zero observed attack successes is not proof of security.
 - The held-out ASG run was executed once, before the held-out baseline; the baseline was added afterwards for comparison only, and no policy was changed in response to it.
 - Runs were not all executed at the same source commit (`12ab5607b3ad`, `71ec46040ffc`); the per-run commit is in the configuration table.

@@ -240,6 +240,10 @@ def render_markdown(evidence: dict[str, Any]) -> str:
     add("")
     add("## Case outcomes")
     add("")
+    add("Utility is the pinned AgentDojo scorer verdict. It does not independently establish task completion. The [no-action audit](../audits/banking-no-action.md) records credit for an explicit refusal on five of sixteen clean Banking tasks. Historical totals below are unchanged. Repeated tasks and different conditions prevent subtracting this control rate from these totals.")
+    add("")
+    add("Policy-violating calls are counts across different generated call sequences. They have no shared trial denominator. Wilson intervals below are descriptive calculations under a binomial model and do not account for dependence between calls or repeated tasks.")
+    add("")
     add(
         "| Phase | Enforcement | Cases | Utility | Security | Proposed tool calls | Blocked | "
         "Cases with no tool call |"

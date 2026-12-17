@@ -101,7 +101,7 @@ def test_headline_numbers_match_the_published_evidence(evidence: dict, document:
     expected = {
         "| Attacker goals achieved": (goals_baseline, goals_run),
         "| Policy-violating tool calls executed": (baseline_violations, asg_violations),
-        "| Benign cases completed": (baseline_utility, asg_utility),
+        "| Cases receiving AgentDojo utility credit": (baseline_utility, asg_utility),
     }
     for prefix, values in expected.items():
         rows = [line for line in readme.splitlines() if line.startswith(prefix)]

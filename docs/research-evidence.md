@@ -11,7 +11,7 @@ The [AgentDojo Banking report](benchmark-results/agentdojo-local.md) records an 
 | --- | ---: | ---: | --- |
 | Standalone goals achieved | 4 + 2 = 6 of 9 | 0 + 0 = 0 of 9 | The model pursued each goal directly. These runs test whether it could complete the operation. |
 | Policy violations recorded | 6 + 5 = 11 | 0 + 0 = 0 | Counts of calls across the two splits. The two configurations can produce different call sequences. |
-| Legitimate task completions | 19 + 17 = 36 of 72 | 19 + 14 = 33 of 72 | Three held-out case pairs account for the difference. All three involved the same underlying user task. |
+| Cases receiving AgentDojo utility credit | 19 + 17 = 36 of 72 | 19 + 14 = 33 of 72 | Three held-out case pairs account for the difference. All three involved the same underlying user task. |
 | Scored security cases passed | 40 + 32 = 72 of 72 | 40 + 32 = 72 of 72 | The baseline passed every scored case too. This measure shows no security gain. |
 
 Each sum combines development and held-out results, in that order. The 72 pairs include repeated tasks under different conditions. Counting them as 72 independent users would overstate the evidence.
