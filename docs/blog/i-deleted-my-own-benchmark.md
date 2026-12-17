@@ -5,7 +5,8 @@
 > **Canonical URL (for cross-posts):**  
 > `https://github.com/giselleevita/agent-security-gate/blob/main/docs/blog/i-deleted-my-own-benchmark.md`
 
-My BSc thesis built a policy enforcement point for LLM agent tool calls. Every action the
+After my bachelor's thesis, [ToolShield](https://github.com/giselleevita/ToolShield),
+I developed ASG as a policy enforcement point for LLM agent tool calls. Every action the
 agent proposes is evaluated against Open Policy Agent policy before it executes; only an
 explicit allow reaches the tool.
 

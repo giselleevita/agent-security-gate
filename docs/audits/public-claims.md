@@ -16,3 +16,11 @@ review guides link to this audit and the [no-action audit](banking-no-action.md)
 Historical tags, PDF files and release assets remain unchanged. Current authorship
 and disclosure are in [AUTHORS.md](../../AUTHORS.md). These navigation corrections
 do not establish new experimental results or completed external review.
+
+## Thesis attribution correction
+
+On 17 December 2026 the maintainer confirmed that ToolShield was her bachelor's
+thesis and ASG came afterward. The README, citation metadata, authorship, research
+lineage and benchmark blog now distinguish the projects. Historical tags and release
+artifacts may retain the earlier incorrect ASG thesis label. This correction does
+not change experimental records.

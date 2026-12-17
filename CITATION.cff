@@ -10,8 +10,8 @@ license: Apache-2.0
 repository-code: "https://github.com/giselleevita/agent-security-gate"
 abstract: >-
   A pre-execution policy enforcement point for LLM agent tool calls, built on Open Policy
-  Agent, with a pre-registered evaluation on the AgentDojo Banking suite. B.Sc. thesis,
-  Technische Universität Darmstadt.
+  Agent, with a pre-registered evaluation on the AgentDojo Banking suite. Developed
+  after Giselle Evita Koch's bachelor's thesis project, ToolShield; ASG is not the thesis.
 keywords:
   - prompt injection
   - LLM agents

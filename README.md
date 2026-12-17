@@ -1,7 +1,10 @@
 # Agent Security Gate
 
-**BSc Thesis: Auditable Policy Enforcement for LLM Agent Tool Calls**  
-*Technische Universität Darmstadt*
+**Auditable Policy Enforcement for LLM Agent Tool Calls**
+
+ASG was developed after Giselle Evita Koch's bachelor's thesis,
+[ToolShield: Prompt Injection Detection for Tool-Using LLM Agents](https://github.com/giselleevita/ToolShield).
+ASG is a subsequent project, not the bachelor's thesis.
 
 Agent Security Gate (ASG) checks proposed tool calls against rules written in Rego for Open Policy Agent (OPA). A policy can allow a call, deny it or require human approval. In strict mode, protected tool endpoints require a matching single-use grant.
 
@@ -155,7 +158,7 @@ Demo metadata: `GET /demo` · Approval UI: http://localhost:8000/ui/approvals ·
 
 ---
 
-## Research Contribution (BSc Thesis)
+## Research contribution
 
 This project addresses the research question: **How can we enforce deterministic, auditable safety boundaries over LLM agent tool execution without sacrificing agent autonomy?**
 
@@ -165,7 +168,7 @@ This project addresses the research question: **How can we enforce deterministic
 - **Two-tier evaluation**: 18 hand-authored policy-regression scenarios (doc exfiltration, SSRF, privilege escalation, prompt injection) against an intentional no-gate baseline, plus an external AgentDojo Banking run on a local model. The authored suite establishes regression correctness and runtime parity, not adaptive red-team coverage; the external run shows what the boundary stops inside a real agent loop, with its own limits stated rather than averaged away
 - **Connector SDK for agent integration**: Provides a reusable interface for coupling agent runtimes to safety policies
 
-**Thesis evaluation** (15 min): Quick start above + read [docs/technical-brief.md](docs/technical-brief.md) and [docs/benchmark-methodology.md](docs/benchmark-methodology.md).
+**Project review** (15 min): Quick start above + read [docs/technical-brief.md](docs/technical-brief.md) and [docs/benchmark-methodology.md](docs/benchmark-methodology.md).
 
 ---
 
