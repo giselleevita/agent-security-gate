@@ -7,3 +7,12 @@ Corrections distinguish AgentDojo utility credit from verified task completion, 
 The document-routing reports already define completion using a correct label and returned marker. The support workflow explicitly uses simulated enqueues and trusted sensitivity supplied by the runner. Those narrower descriptions were retained.
 
 Independent review requests have been posted. No completed external reproduction is established by this audit. This review covers the listed Markdown documents and report generator. It does not certify every repository claim or revise historical PDF releases.
+
+## Historical evidence navigation
+
+The [reviewer hub](../reviewer-hub.md) now pairs historical AgentDojo reports, the
+case study and release downloads with current interpretations. The historical
+review guides link to this audit and the [no-action audit](banking-no-action.md).
+Historical tags, PDF files and release assets remain unchanged. Current authorship
+and disclosure are in [AUTHORS.md](../../AUTHORS.md). These navigation corrections
+do not establish new experimental results or completed external review.

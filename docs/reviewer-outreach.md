@@ -1,5 +1,10 @@
 # Security reviewer outreach
 
+For the historical v0.7.1 evidence, read the [current claims corrections](audits/public-claims.md)
+and [no-action scoring caveat](audits/banking-no-action.md) alongside the original
+release. The [reviewer hub](reviewer-hub.md) distinguishes this review from the
+later document-routing and MCP tracks.
+
 ## Ready-to-send message
 
 Hi — I built Agent Security Gate, a free local reference implementation of a deterministic

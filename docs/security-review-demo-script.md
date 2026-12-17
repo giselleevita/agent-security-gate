@@ -1,5 +1,10 @@
 # Five-minute security review demonstration
 
+For the historical v0.7.1 evidence, read the [current claims corrections](audits/public-claims.md)
+and [no-action scoring caveat](audits/banking-no-action.md) alongside the original
+release. The [reviewer hub](reviewer-hub.md) distinguishes this review from the
+later document-routing and MCP tracks.
+
 Use a clean checkout of the exact release tag. Do not skip the denied and outage cases;
 the execution counter, rather than the response text alone, is the important observation.
 
