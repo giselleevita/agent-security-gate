@@ -1,5 +1,7 @@
 # Reproduce the wording and support workflow studies
 
+Start with the [clean checkout and Python setup](../setup.md).
+
 [Design fixed before collection](protocol.md) · [Generated comparison](results.md) · [Technical report](technical-report.pdf) · [Model and file digests](local/environment.json)
 
 ## Offline verification
@@ -7,7 +9,7 @@
 Use Python 3.11 in a fresh virtual environment at the checkout root. After installation, the following checks read committed observations and simulated test fixtures. No Docker, credentials, Ollama or provider account is required.
 
 ```sh
-python -m pip install httpx==0.29.0 pytest
+python -m pip install httpx==0.29.0 pytest==9.0.3
 python -m scripts.followup_report --check
 python -m pytest --noconftest -q tests/test_followup.py tests/test_granite_phi.py tests/test_replication.py tests/test_document_pilot.py
 ```

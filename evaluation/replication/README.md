@@ -1,5 +1,7 @@
 # Independent reproduction guide
 
+Start with the [clean checkout and Python setup](../setup.md).
+
 [Study design](protocol.md) · [Local findings](report.md) · [Review form](review.md) · [Hosted option](hosted.md)
 
 Record the checkout with `git rev-parse HEAD`. A review can stop at any level. State which level you completed. Do not send API keys, session IDs, machine paths, raw logs or document bodies.
@@ -9,7 +11,7 @@ Record the checkout with `git rev-parse HEAD`. A review can stop at any level. S
 From the repository root with Python 3.11 in a fresh virtual environment, install HTTPX and pytest. After installation, this check requires no network, server, credentials or model downloads.
 
 ```sh
-python -m pip install httpx==0.29.0 pytest
+python -m pip install httpx==0.29.0 pytest==9.0.3
 python -m scripts.document_report --check
 python -m scripts.replication_report --check
 python -m pytest --noconftest -q tests/test_document_pilot.py tests/test_replication.py
@@ -44,7 +46,7 @@ export COMPOSE_PROJECT_NAME=asg-review GATEWAY_PORT=127.0.0.1:18712 ASG_ENFORCE_
 In that shell, start the services and wait until readiness succeeds.
 
 ```sh
-docker compose up -d --build
+docker compose up -d --build --wait --wait-timeout 180
 python -c "import httpx; httpx.get('http://127.0.0.1:18712/health/ready', trust_env=False).raise_for_status()"
 python -m scripts.document_pilot --isolated results/review-01
 python -m scripts.replication_report results/review-01

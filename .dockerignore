@@ -9,3 +9,5 @@ agent-security-gate.egg-info
 audit/events.jsonl
 results
 tests
+
+.review-env

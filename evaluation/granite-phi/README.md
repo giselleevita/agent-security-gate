@@ -1,5 +1,7 @@
 # Reproduce the Granite and Phi comparison
 
+Start with the [clean checkout and Python setup](../setup.md).
+
 [Read the comparison](report.md) · [Study plan](protocol.md) · [Model identifiers](models.json)
 
 ## Check the records offline
@@ -7,7 +9,7 @@
 From a checkout of this revision, use a Python 3.11 virtual environment. After installing the two packages, the checks need no model or network access.
 
 ```sh
-python -m pip install httpx==0.29.0 pytest
+python -m pip install httpx==0.29.0 pytest==9.0.3
 python -m scripts.granite_phi_report --check
 python -m pytest --noconftest -q tests/test_granite_phi.py tests/test_document_pilot.py tests/test_replication.py
 ```

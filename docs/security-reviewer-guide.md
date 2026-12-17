@@ -34,7 +34,7 @@ On Windows PowerShell, activate with `.\.venv\Scripts\Activate.ps1` instead.
 
 ```bash
 cp .env.example .env
-docker compose up -d --build
+docker compose up -d --build --wait --wait-timeout 180
 curl --fail http://localhost:8000/health/ready
 python examples/protected_function_tool.py
 docker compose stop opa
