@@ -1,7 +1,8 @@
 # Authorship
 
-Agent Security Gate is maintained by **Giselle Evita Koch**. Its development
-includes substantial generative AI assistance, as described below.
+Agent Security Gate was designed and developed primarily by **Giselle Evita Koch**.
+Codex and Claude assisted with specific implementation, testing, evaluation and
+documentation tasks described below.
 
 The maintainer identifies the early commits recorded under a different local Git
 identity as her own work. The original commit history preserves the recorded
